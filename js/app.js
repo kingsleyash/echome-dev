@@ -1345,6 +1345,21 @@ async function main() { // Note that main is an async function to support async 
             	}
         		});
     		}
+				const param2 = device[i].parametersById.get("midi_on");
+				if (param2) {
+				    midi_on[i] = param2.value;
+				    param2.changeEvent.subscribe((value) => {
+				        midi_on[i] = value;
+				    });
+				}
+
+				const param3 = device[i].parametersById.get("buff_on");
+				if (param3) {
+				    buff_on[i] = param3.value;
+				    param3.changeEvent.subscribe((value) => {
+				        buff_on[i] = value;
+				    });
+				}
 
 			loading+=1;
 			console.log("Loaded " + loading + " out of " + num_sensors);
