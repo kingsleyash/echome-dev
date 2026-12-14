@@ -664,9 +664,9 @@ function drawInputs() {
 		        j === 2 ? String(transpose[i]) : (amount > 0 ? "+" + amount : String(amount))
 		    );
 
-				transposeButtons[i][j].style('font-size', (11 * scale) + 'px');
+				transposeButtons[i][j].style('font-size', (10 * scale) + 'px');
 				transposeButtons[i][j].style('text-align', 'center');
-				//transposeButtons[i][j].style('padding', '0');
+				transposeButtons[i][j].style('padding', '0');
 
 				transposeButtons[i][j].mousePressed(() => {
 
