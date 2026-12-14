@@ -25,11 +25,15 @@ let fileButton = [];
 let filesLoaded = [];
 let userBufferNames = [];
 let sensorNames = [];
+let transpose = [];
+let transposeButtons = [];
 
 let loading = 0;
 let prev_time = 0;
 
 let m=0;
+
+
 
 //const bufferId = "user";
 
@@ -642,6 +646,39 @@ function drawInputs() {
 
     scaleSelect[i].hide();
 
+				// Transpose controls
+		if (typeof transpose[i] !== "number") {
+		    transpose[i] = 0;
+		}
+
+		transposeButtons[i] = [];
+
+		const transposeValues = [-12, -1, 0, 1, 12];
+
+		for (let j = 0; j < 5; j++) {
+
+		    const amount = transposeValues[j];
+
+		    transposeButtons[i][j] = p.createButton(
+		        j === 2 ? String(transpose[i]) : (amount > 0 ? "+" + amount : String(amount))
+		    );
+
+		    transposeButtons[i][j].mousePressed(() => {
+
+		        if (j !== 2) {
+		            transpose[i] += amount;
+
+		            updateTransposeDisplay(i);
+
+		            // Send updated value to RNBO
+		            sendToMax(i, "transpose", transpose[i]);
+		        }
+
+		    });
+
+		    transposeButtons[i][j].hide();
+		}
+
     // Buffer selection
     buffSelect[i] = p.createSelect();
     buffSelect[i].position(rightX, startY);
@@ -769,6 +806,21 @@ function repositionInputs() {
     );
     scaleSelect[i].size(controlWidth, controlHeight);
 
+		// Transpose buttons below Scale dropdown
+		const transposeY = startY + 2 * (controlHeight + rowGap);
+
+		const transposeGap = 3 * scale;
+		const transposeButtonWidth = (controlWidth - 4 * transposeGap) / 5;
+		const transposeButtonHeight = controlHeight;
+
+		for (let j = 0; j < 5; j++) {
+
+		    const buttonX = leftX + j * (transposeButtonWidth + transposeGap);
+
+		    transposeButtons[i][j].position(buttonX, transposeY);
+		    transposeButtons[i][j].size(transposeButtonWidth, transposeButtonHeight);
+		}
+
     // File button
     fileButton[i].position(
       rightX,
@@ -791,6 +843,10 @@ function repositionInputs() {
     midiVol[i].size(controlWidth * 2 + horizontalGap);
 
   }
+}
+
+function updateTransposeDisplay(sensor) {
+    transposeButtons[sensor][2].elt.textContent = transpose[sensor];
 }
 
 /***************************************/
@@ -1126,6 +1182,9 @@ p.mousePressed = function() {
         //scaleSelect[current_sensor].value(scaleSelect[current_sensor].value());
         fileButton[current_sensor].show();
 				folderButton[current_sensor].show();
+				for (let j = 0; j < 5; j++) {
+    			transposeButtons[current_sensor][j].show();
+				}
       }
     }
 
