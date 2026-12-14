@@ -659,22 +659,29 @@ function drawInputs() {
 
 		    const amount = transposeValues[j];
 
+
 		    transposeButtons[i][j] = p.createButton(
 		        j === 2 ? String(transpose[i]) : (amount > 0 ? "+" + amount : String(amount))
 		    );
 
-		    transposeButtons[i][j].mousePressed(() => {
+				transposeButtons[i][j].style('font-size', (11 * scale) + 'px');
 
-		        if (j !== 2) {
-		            transpose[i] += amount;
+				transposeButtons[i][j].mousePressed(() => {
 
-		            updateTransposeDisplay(i);
+				    if (j === 2) {
+				        // Centre button resets transpose
+				        transpose[i] = 0;
+				    } else {
+				        // Other buttons adjust transpose
+				        transpose[i] += amount;
+				    }
 
-		            // Send updated value to RNBO
-		            sendToMax(i, "transpose", transpose[i]);
-		        }
+				    updateTransposeDisplay(i);
 
-		    });
+				    // Send updated value to RNBO
+				    sendToMax(i, "transpose", transpose[i]);
+
+				});
 
 		    transposeButtons[i][j].hide();
 		}
