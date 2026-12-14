@@ -665,6 +665,8 @@ function drawInputs() {
 		    );
 
 				transposeButtons[i][j].style('font-size', (11 * scale) + 'px');
+				transposeButtons[i][j].style('text-align', 'center');
+				//transposeButtons[i][j].style('padding', '0');
 
 				transposeButtons[i][j].mousePressed(() => {
 
