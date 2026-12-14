@@ -1275,6 +1275,12 @@ p.mousePressed = function() {
 let myp5 = new p5(s);
 
 const context = new (window.AudioContext || window.webkitAudioContext)();
+
+console.log("Audio output capabilities:");
+console.log("Channels available:", context.destination.maxChannelCount);
+console.log("Current channels:", context.destination.channelCount);
+
+
 const outputNode = context.createGain();
 //var device = [];
 let device = [];
